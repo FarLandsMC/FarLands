@@ -35,6 +35,12 @@ public class RotatingMessages extends Mechanic {
         new Message( // Discord
             flp -> !flp.isDiscordVerified(),
             ComponentColor.gold("Type {} to join our Discord!", ComponentUtils.command("/discord"))
+        ),
+        new Message( // Anarchy
+            ComponentColor.gold("Staring {:aqua}, FarLands will be in Anarchy.  Learn more at {}", "26 November 2026", ComponentUtils.command("/discord"))
+        ),
+        new Message( // Reset
+            ComponentColor.gold("FarLands will have a server reset on {:aqua}.  Learn more at {}", "5 December 2026", ComponentUtils.command("/discord"))
         )
     ));
 
