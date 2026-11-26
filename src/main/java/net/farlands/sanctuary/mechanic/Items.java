@@ -55,10 +55,9 @@ public class Items extends Mechanic {
     public void onEntityShootBow(EntityShootBowEvent event) {
         if (event.getEntity().getType() != EntityType.PLAYER) return; // If not shot by a player, return
 
-        var pdc = event.getProjectile().getPersistentDataContainer();
+        var pdc = event.getConsumable().getPersistentDataContainer();
         if (pdc != null && pdc.has(FLUtils.nsKey("tntArrow"))) {
             var tntArrow = pdc.get(FLUtils.nsKey("tntArrow"), new JSONDataType<>(TNTArrow.class));
-            FarLands.getDebugger().echo("tnt arrow: ", tntArrow);
             event.setConsumeArrow(true);
 
             tntArrows.put(event.getProjectile().getUniqueId(), tntArrow);
@@ -92,16 +91,13 @@ public class Items extends Mechanic {
             return;
         }
 
-        // TODO: This doesn't work because the pdc of the arrow entity is not the same as the item.
-        PersistentDataContainer pdc = event.getEntity().getPersistentDataContainer();
-        if (pdc.has(FLUtils.nsKey("tntArrow"))) {
-            TNTArrow data = pdc.get(FLUtils.nsKey("tntArrow"), new JSONDataType<>(TNTArrow.class));
+        TNTArrow data = tntArrows.get(event.getEntity().getUniqueId());
+        if (data != null) {
             switch (data.type) {
                 case 0:
                     fakeExplosion(event.getEntity().getLocation(), data.strength * 5.0, data.duration);
                     break;
                 case 1:
-                    FarLands.getDebugger().echo("normal arrow");
                     event.getEntity().getWorld().createExplosion(event.getEntity().getLocation(), data.strength * 4.0F, true);
                     break;
                 case 2: {
