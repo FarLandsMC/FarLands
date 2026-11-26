@@ -37,10 +37,10 @@ public class RotatingMessages extends Mechanic {
             ComponentColor.gold("Type {} to join our Discord!", ComponentUtils.command("/discord"))
         ),
         new Message( // Anarchy
-            ComponentColor.gold("Staring {:aqua}, FarLands will be in Anarchy.  Learn more at {}", "26 November 2026", ComponentUtils.command("/discord"))
+            ComponentColor.red("FarLands is in Anarchy until {:dark_red}!\nThis means there are no claims and griefing is allowed. Learn more at {}.", "5 December 2026", ComponentUtils.command("/discord"))
         ),
         new Message( // Reset
-            ComponentColor.gold("FarLands will have a server reset on {:aqua}.  Learn more at {}", "5 December 2026", ComponentUtils.command("/discord"))
+            ComponentColor.gold("FarLands will have a server reset on {:aqua}.  Learn more at {}.", "5 December 2026", ComponentUtils.command("/discord"))
         )
     ));
 
