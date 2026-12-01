@@ -2,7 +2,7 @@ package net.farlands.sanctuary.data.struct;
 
 import com.kicas.rp.util.Utils;
 import net.farlands.sanctuary.FarLands;
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlandsmc.componentutils.ComponentColor;
 import net.farlands.sanctuary.util.TimeInterval;
 import net.kyori.adventure.text.Component;
 import org.bukkit.ChatColor;

@@ -10,8 +10,9 @@ import net.farlands.sanctuary.data.struct.OfflineFLPlayer;
 import net.farlands.sanctuary.discord.DiscordChannel;
 import net.farlands.sanctuary.discord.MarkdownProcessor;
 import net.farlands.sanctuary.mechanic.anticheat.AntiCheat;
-import net.farlands.sanctuary.util.ComponentColor;
-import net.farlands.sanctuary.util.ComponentUtils;
+import net.farlandsmc.componentutils.ComponentColor;
+import net.farlandsmc.componentutils.ComponentUtils;
+import net.farlands.sanctuary.util.ComponentUtilsExt;
 import net.farlands.sanctuary.util.FLUtils;
 import net.farlands.sanctuary.util.Logging;
 import net.kyori.adventure.text.Component;
@@ -203,7 +204,7 @@ public class ChatHandler {
 
     public static Component handleReplacements(String message, OfflineFLPlayer sender) {
 
-        Component component = MiniMessageWrapper.farlands(sender).mmParse(message); // Parse colors and mm tags
+        Component component = ComponentUtilsExt.farlandsParser(sender).mmParse(message); // Parse colors and mm tags
         component = ChatFormat.translateAll(component, sender); // Translate all chat features
 
         return component;

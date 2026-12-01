@@ -1,6 +1,6 @@
 package net.farlands.sanctuary.data.struct;
 
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlandsmc.componentutils.ComponentColor;
 import net.farlands.sanctuary.util.TimeInterval;
 import org.bukkit.command.CommandSender;
 

@@ -9,7 +9,7 @@ import net.farlands.sanctuary.command.PlayerCommand;
 import net.farlands.sanctuary.data.struct.Particles;
 import net.farlands.sanctuary.data.Rank;
 
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlandsmc.componentutils.ComponentColor;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.command.CommandSender;

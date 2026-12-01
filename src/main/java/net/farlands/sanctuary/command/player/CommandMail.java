@@ -2,13 +2,13 @@ package net.farlands.sanctuary.command.player;
 
 import com.kicas.rp.util.Utils;
 import net.farlands.sanctuary.FarLands;
-import net.farlands.sanctuary.chat.MiniMessageWrapper;
 import net.farlands.sanctuary.chat.Pagination;
 import net.farlands.sanctuary.command.Category;
 import net.farlands.sanctuary.command.Command;
 import net.farlands.sanctuary.data.Rank;
 import net.farlands.sanctuary.data.struct.OfflineFLPlayer;
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlands.sanctuary.util.ComponentUtilsExt;
+import net.farlandsmc.componentutils.ComponentColor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
 import org.bukkit.Location;
@@ -78,7 +78,7 @@ public class CommandMail extends Command {
                 }
 
                 // Apply formatting
-                Component message = MiniMessageWrapper.farlands(senderFlp).mmParse(joinArgsBeyond(1, " ", args));
+                Component message = ComponentUtilsExt.farlandsParser(senderFlp).mmParse(joinArgsBeyond(1, " ", args));
                 sendMailMessage(sender, "To", recipientFlp, message);
 
                 // Check for ignoring

@@ -1,8 +1,8 @@
 package net.farlands.sanctuary.data.struct;
 
 import net.farlands.sanctuary.data.Worlds;
-import net.farlands.sanctuary.util.ComponentColor;
-import net.farlands.sanctuary.util.ComponentUtils;
+import net.farlandsmc.componentutils.ComponentColor;
+import net.farlandsmc.componentutils.ComponentUtils;
 import net.farlands.sanctuary.util.FLUtils;
 import net.farlands.sanctuary.util.LocationWrapper;
 import net.kyori.adventure.text.Component;

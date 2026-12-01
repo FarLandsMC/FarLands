@@ -26,10 +26,11 @@ import net.farlands.sanctuary.data.struct.OfflineFLPlayer;
 import net.farlands.sanctuary.data.struct.SkullCreator;
 import net.farlands.sanctuary.gui.GuiVillagerEditor;
 import net.farlands.sanctuary.util.*;
+import net.farlandsmc.componentutils.ComponentColor;
+import net.farlandsmc.componentutils.ComponentUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextReplacementConfig;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.*;
 import org.bukkit.block.*;
 import org.bukkit.block.data.Rail;
@@ -330,7 +331,7 @@ public class GeneralMechanics extends Mechanic {
 
         OfflineFLPlayer flp = FarLands.getDataHandler().getOfflineFLPlayer(event.getPlayer());
         for (int i = 0; i < lines.length; ++i) {
-            event.line(i, ComponentUtils.parse(lines[i], flp));
+            event.line(i, ComponentUtilsExt.farlandsParser(flp).mmParse(lines[i]));
         }
     }
 
@@ -815,7 +816,7 @@ public class GeneralMechanics extends Mechanic {
                 ItemMeta meta = result.getItemMeta();
                 String rawName = ComponentUtils.toText(meta.displayName());
                 if (rawName.isEmpty()) return;
-                meta.displayName(ComponentUtils.parse(rawName, flp));
+                meta.displayName(ComponentUtilsExt.farlandsParser(flp).mmParse(rawName));
                 result.setItemMeta(meta);
             }
         }

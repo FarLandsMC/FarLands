@@ -8,7 +8,7 @@ import net.farlands.sanctuary.data.struct.OfflineFLPlayer;
 import net.farlands.sanctuary.discord.DiscordChannel;
 import net.farlands.sanctuary.discord.MarkdownProcessor;
 import net.farlands.sanctuary.mechanic.Mechanic;
-import net.farlands.sanctuary.util.ComponentUtils;
+import net.farlandsmc.componentutils.ComponentUtils;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -48,7 +48,7 @@ public class ChatMechanic extends Mechanic {
             FarLands.getDiscordHandler().sendMessage(DiscordChannel.IN_GAME, event.deathMessage());
         }
 
-        event.deathMessage(ComponentUtils.convertPlayers(event.deathMessage()));
+        event.deathMessage(ComponentUtils.convertPlayers(event.deathMessage(), FarLands.getDataHandler()::getOfflineFLPlayer));
     }
 
     @EventHandler
@@ -67,7 +67,7 @@ public class ChatMechanic extends Mechanic {
             return;
         }
 
-        Component msg = ComponentUtils.convertPlayers(event.message());
+        Component msg = ComponentUtils.convertPlayers(event.message(), FarLands.getDataHandler()::getOfflineFLPlayer);
         assert msg != null; // We check for null above and convertPlayers can't return null
 
         Bukkit.getOnlinePlayers()

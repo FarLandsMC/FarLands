@@ -6,7 +6,7 @@ import net.farlands.sanctuary.command.Category;
 import net.farlands.sanctuary.command.CommandData;
 import net.farlands.sanctuary.command.PlayerCommand;
 import net.farlands.sanctuary.data.Rank;
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlandsmc.componentutils.ComponentColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;

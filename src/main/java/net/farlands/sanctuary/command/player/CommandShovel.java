@@ -5,7 +5,7 @@ import net.farlands.sanctuary.command.Category;
 import net.farlands.sanctuary.command.PlayerCommand;
 import net.farlands.sanctuary.data.FLPlayerSession;
 import net.farlands.sanctuary.data.Rank;
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlandsmc.componentutils.ComponentColor;
 import net.farlands.sanctuary.util.ItemUtils;
 import net.farlands.sanctuary.util.TimeInterval;
 import net.kyori.adventure.text.format.TextDecoration;

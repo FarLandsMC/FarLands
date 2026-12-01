@@ -4,7 +4,7 @@ import com.kicas.rp.data.Region;
 import net.farlands.sanctuary.command.FLCommandEvent;
 import net.farlands.sanctuary.command.player.CommandSetHome;
 import net.farlands.sanctuary.mechanic.Mechanic;
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlandsmc.componentutils.ComponentColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;

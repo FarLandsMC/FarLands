@@ -4,7 +4,7 @@ import net.farlands.sanctuary.FarLands;
 import net.farlands.sanctuary.command.Command;
 import net.farlands.sanctuary.data.Rank;
 import net.farlands.sanctuary.data.struct.OfflineFLPlayer;
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlandsmc.componentutils.ComponentColor;
 import net.farlands.sanctuary.util.TimeInterval;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;

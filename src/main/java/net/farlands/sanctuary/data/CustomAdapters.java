@@ -2,7 +2,7 @@ package net.farlands.sanctuary.data;
 
 import com.squareup.moshi.*;
 import net.farlands.sanctuary.data.struct.VoteRewards;
-import net.farlands.sanctuary.util.ComponentUtils;
+import net.farlandsmc.componentutils.ComponentUtils;
 import net.farlands.sanctuary.util.FLUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;

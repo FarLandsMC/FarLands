@@ -6,7 +6,8 @@ import net.farlands.sanctuary.command.Category;
 import net.farlands.sanctuary.command.CommandData;
 import net.farlands.sanctuary.command.PlayerCommand;
 import net.farlands.sanctuary.data.Rank;
-import net.farlands.sanctuary.util.ComponentUtils;
+import net.farlands.sanctuary.util.ComponentUtilsExt;
+import net.farlandsmc.componentutils.ComponentUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.GameMode;
@@ -40,7 +41,7 @@ public class CommandRenameItem extends PlayerCommand {
         }
 
         String rawName = String.join(" ", args);
-        Component name = ComponentUtils.parse(rawName, FarLands.getDataHandler().getOfflineFLPlayer(sender));
+        Component name = ComponentUtilsExt.farlandsParser(FarLands.getDataHandler().getOfflineFLPlayer(sender)).mmParse(rawName);
         if (ComponentUtils.toText(name).length() > 35) {
             return error(sender, "Item names can be a maximum of 35 characters.");
         }

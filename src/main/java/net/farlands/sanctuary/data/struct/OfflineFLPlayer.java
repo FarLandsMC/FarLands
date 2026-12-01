@@ -17,6 +17,8 @@ import net.farlands.sanctuary.discord.DiscordHandler;
 import net.farlands.sanctuary.discord.MarkdownProcessor;
 import net.farlands.sanctuary.mechanic.GeneralMechanics;
 import net.farlands.sanctuary.util.*;
+import net.farlandsmc.componentutils.ComponentColor;
+import net.farlandsmc.componentutils.ComponentUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -152,7 +154,6 @@ public class OfflineFLPlayer implements ComponentLike {
 
     }
 
-    @SuppressWarnings("unused")
     OfflineFLPlayer() { // No-Args constructor for Moshi
         this(null, null);
     }

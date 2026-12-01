@@ -2,14 +2,14 @@ package net.farlands.newheights;
 
 import net.farlands.sanctuary.data.Rank;
 import net.farlands.sanctuary.data.Worlds;
-import net.farlands.sanctuary.util.ComponentUtils;
+import net.farlandsmc.componentutils.ComponentUtils;
 import net.kyori.adventure.text.Component;
 import org.junit.Assert;
 import org.junit.Test;
 
 import java.util.List;
 
-import static net.farlands.sanctuary.util.ComponentUtils.format;
+import static net.farlandsmc.componentutils.ComponentUtils.format;
 
 public class CompFormatTest {
 

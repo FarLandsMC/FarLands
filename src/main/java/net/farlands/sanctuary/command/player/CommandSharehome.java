@@ -9,8 +9,9 @@ import net.farlands.sanctuary.data.Rank;
 import net.farlands.sanctuary.data.struct.Home;
 import net.farlands.sanctuary.data.struct.OfflineFLPlayer;
 import net.farlands.sanctuary.data.struct.ShareHome;
-import net.farlands.sanctuary.util.ComponentColor;
-import net.farlands.sanctuary.util.ComponentUtils;
+import net.farlandsmc.componentutils.ComponentColor;
+import net.farlandsmc.componentutils.ComponentUtils;
+import net.farlands.sanctuary.util.ComponentUtilsExt;
 import net.farlands.sanctuary.util.FLUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
@@ -87,7 +88,7 @@ public class CommandSharehome extends Command {
         Home home = new Home(args[2], flp.getHome(args[2]));
 
         // If there is a message, apply colour codes
-        Component message = ComponentUtils.parse(joinArgsBeyond(2, " ", args), flp);
+        Component message = ComponentUtilsExt.farlandsParser(flp).mmParse(joinArgsBeyond(2, " ", args));
 
         if (recipientFlp.getIgnoreStatus(sender).includesSharehomes() || !recipientFlp.canAddHome()) {
             error(sender, "You cannot share a home with this person.");

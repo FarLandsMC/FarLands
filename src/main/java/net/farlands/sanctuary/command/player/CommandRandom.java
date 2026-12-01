@@ -64,7 +64,7 @@ public class CommandRandom extends Command {
         switch(subcommand) {
             case ROLL -> {
                 TranslatableComponent comp = Component.translatable("commands.random.roll")
-                    .args(
+                    .arguments(
                         flp,
                         Component.text(result),
                         Component.text(low),
@@ -73,7 +73,7 @@ public class CommandRandom extends Command {
                 Logging.broadcastIngame(session -> !session.handle.getIgnoreStatus(sender).includesChat(), comp, true);
             }
             case VALUE -> {
-                TranslatableComponent comp = Component.translatable("commands.random.sample.success").args(Component.text(result));
+                TranslatableComponent comp = Component.translatable("commands.random.sample.success").arguments(Component.text(result));
                 sender.sendMessage(comp);
             }
         }

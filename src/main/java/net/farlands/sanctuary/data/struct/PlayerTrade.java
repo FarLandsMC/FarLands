@@ -2,7 +2,7 @@ package net.farlands.sanctuary.data.struct;
 
 import net.farlands.sanctuary.FarLands;
 import net.farlands.sanctuary.chat.TextComponentCutter;
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlandsmc.componentutils.ComponentColor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.*;

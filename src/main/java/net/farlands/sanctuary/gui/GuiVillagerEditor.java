@@ -1,7 +1,7 @@
 package net.farlands.sanctuary.gui;
 
 import net.farlands.sanctuary.FarLands;
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlandsmc.componentutils.ComponentColor;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Villager;

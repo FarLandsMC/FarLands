@@ -132,7 +132,7 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>1.21.6-R0.1-SNAPSHOT</version>
+            <version>26.3.build.272-stable</version>
             <scope>provided</scope>
         </dependency>
         <!-- Maven Source Plugin -->
@@ -169,6 +169,13 @@
             <artifactId>ProtocolLib</artifactId>
             <version>5.4.0</version>
             <scope>provided</scope>
+        </dependency>
+        <!-- Component Utils -->
+        <dependency>
+            <groupId>com.github.FarLandsMC</groupId>
+            <artifactId>ComponentUtils</artifactId>
+            <version>1d445e5e4a</version>
+            <scope>compile</scope>
         </dependency>
         <!-- Region Protection -->
         <dependency>

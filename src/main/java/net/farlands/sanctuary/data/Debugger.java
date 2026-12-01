@@ -2,7 +2,7 @@ package net.farlands.sanctuary.data;
 
 import net.farlands.sanctuary.FarLands;
 import net.farlands.sanctuary.discord.DiscordChannel;
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlandsmc.componentutils.ComponentColor;
 import org.bukkit.Bukkit;
 
 import java.util.HashMap;

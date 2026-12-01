@@ -3,13 +3,13 @@ package net.farlands.sanctuary.command.player;
 import com.kicas.rp.command.TabCompleterBase;
 import net.farlands.sanctuary.FarLands;
 import net.farlands.sanctuary.chat.MessageFilter;
-import net.farlands.sanctuary.chat.MiniMessageWrapper;
 import net.farlands.sanctuary.command.Category;
 import net.farlands.sanctuary.command.CommandData;
 import net.farlands.sanctuary.command.PlayerCommand;
 import net.farlands.sanctuary.data.Rank;
 import net.farlands.sanctuary.data.struct.OfflineFLPlayer;
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlands.sanctuary.util.ComponentUtilsExt;
+import net.farlandsmc.componentutils.ComponentColor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Location;
@@ -47,7 +47,7 @@ public class CommandNick extends PlayerCommand {
         if ("nick".equals(args[0])) {
             Component nickname;
             try {
-                nickname = MiniMessageWrapper.farlands(flp).mmParse(TabCompleterBase.joinArgsBeyond(0, " ", args));
+                nickname = ComponentUtilsExt.farlandsParser(flp).mmParse(TabCompleterBase.joinArgsBeyond(0, " ", args));
             } catch (Exception e) {
                 return error(sender, "Failed to parse nickname colors.  Use /colors to see the options.");
             }

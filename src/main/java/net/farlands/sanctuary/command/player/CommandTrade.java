@@ -5,7 +5,8 @@ import net.farlands.sanctuary.command.Category;
 import net.farlands.sanctuary.command.CommandData;
 import net.farlands.sanctuary.command.PlayerCommand;
 import net.farlands.sanctuary.data.Rank;
-import net.farlands.sanctuary.util.ComponentUtils;
+import net.farlands.sanctuary.util.ComponentUtilsExt;
+import net.farlandsmc.componentutils.ComponentUtils;
 import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -39,7 +40,7 @@ public class CommandTrade extends PlayerCommand {
                 .getPluginData()
                 .setTrade(
                     sender.getUniqueId(),
-                    ComponentUtils.parse(String.join(" ", args), FarLands.getDataHandler().getOfflineFLPlayer(sender))
+                    ComponentUtilsExt.farlandsParser(FarLands.getDataHandler().getOfflineFLPlayer(sender)).mmParse(String.join(" ", args))
                 );
             success(sender, "Your current trade for the day has been updated.");
         }

@@ -15,7 +15,8 @@ import net.farlands.sanctuary.command.PlayerCommand;
 import net.farlands.sanctuary.data.Rank;
 import net.farlands.sanctuary.data.pdc.JSONDataType;
 import net.farlands.sanctuary.data.struct.OfflineFLPlayer;
-import net.farlands.sanctuary.util.ComponentUtils;
+import net.farlandsmc.componentutils.ComponentUtils;
+import net.farlands.sanctuary.util.ComponentUtilsExt;
 import net.farlands.sanctuary.util.FLUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
@@ -86,7 +87,7 @@ public class CommandEditSign extends PlayerCommand {
             if (args[0].equalsIgnoreCase("set") && args.length > 2) {
                 int line = Integer.parseInt(args[1]) - 1;
                 String text = TabCompleterBase.joinArgsBeyond(1, " ", args);
-                Component comp = ComponentUtils.parse(text, flp);
+                Component comp = ComponentUtilsExt.parse(text, flp);
                 if (ComponentUtils.toText(comp).length() > 15) {
                     error(sender, "Sign lines are limited to 15 characters.");
                     return true;
@@ -160,7 +161,7 @@ public class CommandEditSign extends PlayerCommand {
 
     private List<String> arg3(String[] args, CommandSender sender) {
         if (ComponentUtils.toText(
-            ComponentUtils.parse(
+            ComponentUtilsExt.parse(
                 TabCompleterBase.joinArgsBeyond(1, " ", args),
                 FarLands.getDataHandler().getOfflineFLPlayer(sender)
             )

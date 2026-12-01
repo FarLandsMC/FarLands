@@ -2,7 +2,7 @@ package net.farlands.sanctuary.mechanic;
 
 import net.farlands.sanctuary.FarLands;
 import net.farlands.sanctuary.data.struct.PlayerDeath;
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlandsmc.componentutils.ComponentColor;
 import net.farlands.sanctuary.util.FLUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;

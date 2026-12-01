@@ -2,7 +2,6 @@ package net.farlands.sanctuary.command.player;
 
 import com.kicas.rp.util.Materials;
 import net.farlands.sanctuary.FarLands;
-import net.farlands.sanctuary.chat.MiniMessageWrapper;
 import net.farlands.sanctuary.command.Category;
 import net.farlands.sanctuary.command.PlayerCommand;
 import net.farlands.sanctuary.data.FLPlayerSession;
@@ -10,7 +9,8 @@ import net.farlands.sanctuary.data.Rank;
 import net.farlands.sanctuary.data.struct.OfflineFLPlayer;
 import net.farlands.sanctuary.data.struct.Package;
 import net.farlands.sanctuary.data.struct.PackageToggle;
-import net.farlands.sanctuary.util.ComponentColor;
+import net.farlandsmc.componentutils.ComponentColor;
+import net.farlands.sanctuary.util.ComponentUtilsExt;
 import net.farlands.sanctuary.util.TimeInterval;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
@@ -67,9 +67,7 @@ public class CommandPackage extends PlayerCommand {
 
         String rawMessage = joinArgsBeyond(0, " ", args);
         Component message = rawMessage.length() > 0
-            ? MiniMessageWrapper
-            .farlands(senderSession.handle)
-            .mmParse(joinArgsBeyond(0, " ", args))
+            ? ComponentUtilsExt.farlandsParser(senderSession.handle).mmParse(joinArgsBeyond(0, " ", args))
             : null;
 
         if (recipientFlp.packageToggle == PackageToggle.DECLINE || recipientFlp.getIgnoreStatus(sender).includesPackages()) {
