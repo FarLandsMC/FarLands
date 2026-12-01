@@ -53,12 +53,26 @@ public class Items extends Mechanic {
 
     @EventHandler
     public void onEntityShootBow(EntityShootBowEvent event) {
-        if (event.getEntity().getType() != EntityType.PLAYER) return; // If not shot by a player, return
+        if (!(event.getEntity() instanceof Player player)) return; // If not shot by a player, return
 
         var pdc = event.getConsumable().getPersistentDataContainer();
         if (pdc != null && pdc.has(FLUtils.nsKey("tntArrow"))) {
             var tntArrow = pdc.get(FLUtils.nsKey("tntArrow"), new JSONDataType<>(TNTArrow.class));
-            event.setConsumeArrow(true);
+            // manually remove the item as event.setConsumeItem does nothing right now
+            if (event.getBow().containsEnchantment(Enchantment.INFINITY)) {
+                PlayerInventory inv = player.getInventory();
+                for (ItemStack stack : inv) {
+                    if (stack == null) continue;
+                    var stackPdc = stack.getPersistentDataContainer();
+                    if (pdc == null) continue;
+                    var stackTntArrow = stackPdc.get(FLUtils.nsKey("tntArrow"), new JSONDataType<>(TNTArrow.class));
+                    if (stackTntArrow != null && tntArrow.equals(stackTntArrow)) {
+                        stack.setAmount(stack.getAmount() - 1);
+                        break;
+                    }
+                }
+                player.updateInventory();
+            }
 
             tntArrows.put(event.getProjectile().getUniqueId(), tntArrow);
         }
@@ -223,5 +237,10 @@ public class Items extends Mechanic {
         public float strength;
         public int duration;
         public int type;
+
+        @Override
+        public boolean equals(Object obj) {
+            return obj instanceof TNTArrow other && this.strength == other.strength && this.duration == other.duration && this.type == other.type;
+        }
     }
 }
