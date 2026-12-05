@@ -107,7 +107,7 @@ public class OfflineFLPlayer implements ComponentLike {
         this.timezone = "";
 
         this.discordID = 0;
-        this.lastLogin = System.currentTimeMillis();
+        this.lastLogin = 0;
 
         this.ptime = -1;
         this.pweather = false;

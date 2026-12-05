@@ -42,7 +42,9 @@ public class CommandSeen extends Command {
         var now = System.currentTimeMillis();
         var last = flp.getLastLogin();
         TextComponent.Builder cb;
-        if (now == last) {
+        if (last == 0) {
+            cb = ((TextComponent) ComponentColor.gold("{} has not played this season.", flp)).toBuilder();
+        } else if (now == last) {
             cb = ((TextComponent) ComponentColor.gold("{} is online now.", flp)).toBuilder();
         } else {
             cb = ((TextComponent) ComponentColor.gold(
