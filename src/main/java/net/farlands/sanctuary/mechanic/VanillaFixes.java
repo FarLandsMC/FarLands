@@ -23,11 +23,14 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockSpreadEvent;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.PrepareSmithingEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.SmithingInventory;
+import org.bukkit.inventory.SmithingTransformRecipe;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;
@@ -94,6 +97,36 @@ public class VanillaFixes extends Mechanic {
                 event.setCancelled(true);
             }
         }
+    }
+
+    /**
+     * Allow items that /stack made stackable to be upgraded in a smithing table.
+     * <p>
+     * The upgrade copies the base item's components onto the result, including the max stack size that /stack adds.
+     * Vanilla then refuses to create the result ("Item cannot be both damageable and stackable") and leaves the
+     * result slot empty, so build the result here without the max stack size.
+     */
+    @EventHandler
+    public void onPrepareSmithing(PrepareSmithingEvent event) {
+        ItemStack result = event.getResult();
+        if (result != null && !result.isEmpty()) return; // Vanilla created a result, nothing to fix
+
+        SmithingInventory inv = event.getInventory();
+        ItemStack base = inv.getInputEquipment();
+        if (
+            base == null
+            || !base.hasItemMeta()
+            || !base.getItemMeta().hasMaxStackSize()
+            || !(inv.getRecipe() instanceof SmithingTransformRecipe recipe) // Only set while the inputs match a recipe
+            || !recipe.willCopyDataComponents()
+        ) {
+            return;
+        }
+
+        ItemStack upgraded = base.withType(recipe.getResult().getType());
+        upgraded.setAmount(recipe.getResult().getAmount());
+        upgraded.editMeta(meta -> meta.setMaxStackSize(null));
+        event.setResult(upgraded);
     }
 
     /**
